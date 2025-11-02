@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 15% 95%;
+    --foreground: 220 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 10%;
+
+    --primary: 158 45% 70%;
+    --primary-foreground: 220 15% 10%;
+
+    --secondary: 262 40% 75%;
+    --secondary-foreground: 220 15% 10%;
+
+    --muted: 220 10% 85%;
+    --muted-foreground: 220 8% 40%;
+
+    --accent: 262 40% 75%;
+    --accent-foreground: 220 15% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 85%;
+    --input: 220 10% 85%;
+    --ring: 158 45% 70%;
+
+    --radius: 0.75rem;
+
+    /* LaTeXLab specific tokens */
+    --mint: 158 45% 70%;
+    --purple: 262 40% 75%;
+    --glass-bg: 0 0% 100% / 0.03;
+    --glass-border: 0 0% 100% / 0.1;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 158 45% 70%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 262 40% 75%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 262 40% 75%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 12%;
+    --ring: 158 45% 70%;
+
+    /* LaTeXLab dark theme - high contrast */
+    --mint: 158 45% 70%;
+    --purple: 262 40% 75%;
+    --glass-bg: 0 0% 10%;
+    --glass-border: 0 0% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card backdrop-blur-sm border border-border;
+  }
+
+  .glass-orb {
+    @apply bg-gradient-to-br from-primary/30 to-secondary/30 backdrop-blur-md;
+  }
+  
+  .panel-dark {
+    @apply bg-[#1A1A1A];
+  }
+  
+  .bg-editor {
+    @apply bg-[#1E1E1E];
+  }
+  
+  .bg-sidebar {
+    @apply bg-[#111111];
+  }
+  
+  .bg-topbar {
+    @apply bg-[#0A0A0A];
+  }
+}
